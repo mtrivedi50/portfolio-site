@@ -14,7 +14,56 @@ import integrationsFigure from "@/assets/integrations.png";
 import chatFigure from "@/assets/chat.png";
 import fullDemo from "@/assets/demo.gif";
 
+import distillAgent from "@/assets/distill-agent.png";
+import distillCheckpoints from "@/assets/distill-checkpoints.png";
+import distillDatasets from "@/assets/distill-datasets.png";
+import distillEvaluators from "@/assets/distill-evaluators.png";
+import distillTraces1 from "@/assets/distill-traces-1.png";
+import distillTraces2 from "@/assets/distill-traces-2.png";
+import distillTraining from "@/assets/distill-training.png";
+
+const mlProjectDetails: IndividualProjectProps[] = [
+  {
+    name: "TinyGPT",
+    description:
+      "Building GPT-2 from scratch. Techniques include: causal multi-head self-attention, pre-norm residual blocks, learned positional embeddings and weight sharing between the embedding and output head.",
+    githubUrl: "https://github.com/mtrivedi50/til/tree/main/ml/gpt",
+    browserUrl: "",
+    inProgress: false,
+    technologies: ["PyTorch", "DDP", "Gradient Accumulation", "CUDA"],
+  },
+];
+
 const fullStackProjectDetails: IndividualProjectProps[] = [
+  {
+    name: "Distill",
+    description:
+      "Distill turns an AI agent's production traces into vetted fine-tuning data: it judges each trace against plain-language rules, keeps the good runs and flags the bad ones, and trains a smaller open-weight model on the result.",
+    githubUrl: "",
+    browserUrl: "https://cmda.mihir-trivedi.com",
+    inProgress: false,
+    technologies: [
+      "Docker",
+      "FastAPI",
+      "SQLModel",
+      "Pydantic",
+      "Redis",
+      "Postgres",
+      "Typescript + React",
+      "Supervised Fine Tuning",
+      "Decision Models",
+      "Evals",
+    ],
+    images: [
+      distillAgent,
+      distillEvaluators,
+      distillTraces1,
+      distillTraces2,
+      distillDatasets,
+      distillTraining,
+      distillCheckpoints,
+    ],
+  },
   {
     name: "cmd+A",
     description:
@@ -84,6 +133,15 @@ export function Projects() {
           ))}
         </Stack>
       </Stack>
+      <Stack spacing={4} sx={{ textAlign: "left" }}>
+        <Typography variant="h2">ML Projects</Typography>
+        <Stack spacing={2}>
+          {mlProjectDetails.map((project) => (
+            <IndividualProject key={project.name} {...project} />
+          ))}
+        </Stack>
+      </Stack>
+      <Divider />
       <Divider />
       <Stack spacing={4} sx={{ textAlign: "left" }}>
         <Typography variant="h2">Open-Source Projects</Typography>
