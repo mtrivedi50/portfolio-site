@@ -22,19 +22,7 @@ import distillTraces1 from "@/assets/distill-traces-1.png";
 import distillTraces2 from "@/assets/distill-traces-2.png";
 import distillTraining from "@/assets/distill-training.png";
 
-const mlProjectDetails: IndividualProjectProps[] = [
-  {
-    name: "TinyGPT",
-    description:
-      "Building GPT-2 from scratch. Techniques include: causal multi-head self-attention, pre-norm residual blocks, learned positional embeddings and weight sharing between the embedding and output head.",
-    githubUrl: "https://github.com/mtrivedi50/til/tree/main/ml/gpt",
-    browserUrl: "",
-    inProgress: false,
-    technologies: ["PyTorch", "DDP", "Gradient Accumulation", "CUDA"],
-  },
-];
-
-const fullStackProjectDetails: IndividualProjectProps[] = [
+const machineLearningProjectDetails: IndividualProjectProps[] = [
   {
     name: "Distill",
     description:
@@ -65,7 +53,7 @@ const fullStackProjectDetails: IndividualProjectProps[] = [
     ],
   },
   {
-    name: "cmd+A",
+    name: "Cmd+A",
     description:
       "GraphRAG agent for searching against all internal repositories of company knowledge (Slack, Github, Notion, etc.). Performs entity resolution to ensure that different sources are linked together for more accurate, thorough answers.",
     githubUrl: "https://github.com/mtrivedi50/cmd-a",
@@ -84,6 +72,15 @@ const fullStackProjectDetails: IndividualProjectProps[] = [
       "Typescript + React",
     ],
     images: [integrationsFigure, chatFigure, fullDemo],
+  },
+  {
+    name: "TinyGPT",
+    description:
+      "Building GPT-2 from scratch. Techniques include: causal multi-head self-attention, pre-norm residual blocks, learned positional embeddings and weight sharing between the embedding and output head.",
+    githubUrl: "https://github.com/mtrivedi50/til/tree/main/ml/gpt",
+    browserUrl: "",
+    inProgress: false,
+    technologies: ["PyTorch", "DDP", "Gradient Accumulation", "CUDA"],
   },
 ];
 
@@ -126,17 +123,9 @@ export function Projects() {
   return (
     <Stack spacing={8}>
       <Stack spacing={4} sx={{ textAlign: "left" }}>
-        <Typography variant="h2">Full-Stack Projects</Typography>
+        <Typography variant="h2">AI/ML Projects</Typography>
         <Stack spacing={2}>
-          {fullStackProjectDetails.map((project) => (
-            <IndividualProject key={project.name} {...project} />
-          ))}
-        </Stack>
-      </Stack>
-      <Stack spacing={4} sx={{ textAlign: "left" }}>
-        <Typography variant="h2">ML Projects</Typography>
-        <Stack spacing={2}>
-          {mlProjectDetails.map((project) => (
+          {machineLearningProjectDetails.map((project) => (
             <IndividualProject key={project.name} {...project} />
           ))}
         </Stack>
