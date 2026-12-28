@@ -59,7 +59,7 @@ export function IndividualProject(props: IndividualProjectProps) {
           </Stack>
           <Stack spacing={2} direction="row">
             {props.browserUrl && (
-              <Tooltip title="Github">
+              <Tooltip title="Website">
                 <IconButton href={props.browserUrl}>
                   <OpenInNewIcon
                     sx={{ fontSize: "1.25rem" }}

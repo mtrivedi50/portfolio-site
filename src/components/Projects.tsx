@@ -76,7 +76,7 @@ const machineLearningProjectDetails: IndividualProjectProps[] = [
   {
     name: "TinyGPT",
     description:
-      "Building GPT-2 from scratch. Techniques include: causal multi-head self-attention, pre-norm residual blocks, learned positional embeddings and weight sharing between the embedding and output head.",
+      "Built GPT-2 from scratch. Techniques include: causal multi-head self-attention, pre-norm residual blocks, learned positional embeddings and weight sharing between the embedding and output head.",
     githubUrl: "https://github.com/mtrivedi50/til/tree/main/ml/gpt",
     browserUrl: "",
     inProgress: false,
