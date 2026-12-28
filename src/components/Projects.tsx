@@ -40,7 +40,7 @@ const fullStackProjectDetails: IndividualProjectProps[] = [
     description:
       "Distill turns an AI agent's production traces into vetted fine-tuning data: it judges each trace against plain-language rules, keeps the good runs and flags the bad ones, and trains a smaller open-weight model on the result.",
     githubUrl: "",
-    browserUrl: "https://cmda.mihir-trivedi.com",
+    browserUrl: "https://distill-dev-9e28817bc026.herokuapp.com",
     inProgress: false,
     technologies: [
       "Docker",
