@@ -1,23 +1,36 @@
-import { Stack, Typography } from "@mui/material";
+import { GITHUB_PROFILE_URL } from "@/components/Header";
 
 export function Hero() {
   return (
-    <Stack spacing={4} sx={{ textAlign: "left" }}>
-      <Typography
-        component="h1"
-        sx={{ fontSize: "3.75rem", fontWeight: "300" }}
-      >
-        Mihir Trivedi
-      </Typography>
-      <Typography variant="body1">
-        Experienced software engineer. I'm currently at Meta, where I develop ML
-        algorithms to model ad supply for emerging surfaces. I specialize in
+    <section className="intro" aria-labelledby="intro-title">
+      <div className="intro-kicker">
+        <span className="kicker-line" /> Machine Learning Engineer · Meta
+      </div>
+      <h1 id="intro-title">
+        Hi, I'm <span>Mihir Trivedi.</span>
+      </h1>
+      <p className="intro-lead">
+        I build machine learning systems and developer tools, with a focus on
         solving complex problems across the stack.
-      </Typography>
-      <Typography variant="body1">
-        Outside of work, I enjoy running/lifting, tinkering with open-source dev
-        tools, and playing pickleball!
-      </Typography>
-    </Stack>
+      </p>
+      <p className="intro-detail">
+        I'm currently at Meta, where I develop ML algorithms to model ad supply
+        for emerging surfaces. Outside of work, I enjoy running, lifting,
+        tinkering with open-source dev tools, and playing pickleball.
+      </p>
+      <div className="intro-actions">
+        <a className="primary-link" href="#ai-ml">
+          Explore my projects
+        </a>
+        <a
+          className="secondary-link"
+          href={GITHUB_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub profile
+        </a>
+      </div>
+    </section>
   );
 }

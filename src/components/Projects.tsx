@@ -1,4 +1,3 @@
-import { Divider, Stack, Typography } from "@mui/material";
 import {
   IndividualProject,
   type IndividualProjectProps,
@@ -22,124 +21,227 @@ import distillTraces1 from "@/assets/distill-traces-1.png";
 import distillTraces2 from "@/assets/distill-traces-2.png";
 import distillTraining from "@/assets/distill-training.png";
 
+import distillLogo from "@/assets/logos/distill.svg";
+import cmdaLogo from "@/assets/logos/cmda.png";
+import prismLogo from "@/assets/logos/prism.png";
+import altoLogo from "@/assets/logos/alto.png";
+import beehiveLogo from "@/assets/logos/beehive.png";
+
 const machineLearningProjectDetails: IndividualProjectProps[] = [
   {
+    id: "distill",
     name: "Distill",
+    type: "Agent evaluation & fine-tuning",
     description:
-      "LoRA SFT platform using an AI agent's production traces. Distill enables users to ingest production traces, judge each trace against plain-language rules, filter out erroneous trajectories, and train a smaller open-weight model on the result.",
-    githubUrl: "",
-    browserUrl: "https://distill-dev-9e28817bc026.herokuapp.com",
-    inProgress: false,
-    technologies: [
-      "Docker",
+      "A LoRA supervised fine-tuning platform using an AI agent’s production traces. Ingest traces, judge each against plain-language rules, filter erroneous trajectories, and train a smaller open-weight model with the resulting data.",
+    tags: [
+      "Agent evaluation",
+      "Supervised fine-tuning",
+      "Decision models",
       "FastAPI",
+      "React / TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
       "SQLModel",
       "Pydantic",
-      "Redis",
-      "Postgres",
-      "Typescript + React",
-      "Supervised Fine Tuning",
-      "Decision Models",
-      "Evals",
     ],
-    images: [
-      distillAgent,
-      distillEvaluators,
-      distillTraces1,
-      distillTraces2,
-      distillDatasets,
-      distillTraining,
-      distillCheckpoints,
+    links: [
+      {
+        label: "Visit website",
+        url: "https://distill-dev-9e28817bc026.herokuapp.com/",
+      },
     ],
+    variant: "feature",
+    logo: distillLogo,
+    screenshots: [
+      { src: distillAgent, label: "Agent configuration" },
+      { src: distillEvaluators, label: "Evaluation rules" },
+      { src: distillTraces1, label: "Production traces" },
+      { src: distillTraces2, label: "Trace detail" },
+      { src: distillDatasets, label: "Dataset creation" },
+      { src: distillTraining, label: "Training runs" },
+      { src: distillCheckpoints, label: "Model checkpoints" },
+    ],
+    previewIndex: 4,
   },
   {
+    id: "cmda",
     name: "Cmd+A",
+    type: "Enterprise knowledge search",
     description:
-      "GraphRAG agent for searching against all internal repositories of company knowledge (Slack, Github, Notion, etc.). Performs entity resolution to ensure that different sources are linked together for more accurate, thorough answers.",
-    githubUrl: "https://github.com/mtrivedi50/cmd-a",
-    browserUrl: "https://cmda.mihir-trivedi.com",
-    inProgress: false,
-    technologies: [
+      "A GraphRAG agent that searches across a company’s knowledge repositories, including Slack, GitHub and Notion. Entity resolution connects different sources for more accurate, thorough answers.",
+    tags: [
+      "GraphRAG",
+      "Entity resolution",
+      "Neo4j",
+      "Pinecone",
       "Kubernetes",
-      "Docker",
       "FastAPI",
+      "React / TypeScript",
+      "MongoDB",
+      "Redis",
+      "Docker",
       "SQLModel",
       "Pydantic",
-      "MongoDb",
-      "Redis",
-      "Pinecone",
-      "Neo4J",
-      "Typescript + React",
     ],
-    images: [integrationsFigure, chatFigure, fullDemo],
+    links: [
+      { label: "Visit website", url: "https://cmda.mihir-trivedi.com/" },
+      { label: "GitHub", url: "https://github.com/mtrivedi50/cmd-a" },
+    ],
+    variant: "feature",
+    logo: cmdaLogo,
+    screenshots: [
+      { src: integrationsFigure, label: "Source integrations" },
+      { src: chatFigure, label: "Knowledge assistant" },
+      { src: fullDemo, label: "Demo" },
+    ],
+    previewIndex: 1,
   },
   {
+    id: "tinygpt",
     name: "TinyGPT",
+    type: "Transformer implementation",
     description:
-      "Built GPT-2 from scratch. Techniques include: causal multi-head self-attention, pre-norm residual blocks, learned positional embeddings and weight sharing between the embedding and output head.",
-    githubUrl: "https://github.com/mtrivedi50/til/tree/main/ml/gpt",
-    browserUrl: "",
-    inProgress: false,
-    technologies: ["PyTorch", "DDP", "Gradient Accumulation", "CUDA"],
+      "Built GPT-2 from scratch, including causal multi-head self-attention, pre-norm residual blocks, learned positional embeddings, and weight sharing between the embedding and output head.",
+    tags: [
+      "PyTorch",
+      "Transformers",
+      "Distributed data parallel",
+      "Gradient accumulation",
+      "CUDA",
+    ],
+    links: [
+      {
+        label: "GitHub",
+        url: "https://github.com/mtrivedi50/til/tree/main/ml/gpt",
+      },
+    ],
+    variant: "feature",
   },
 ];
 
 const openSourceProjectDetails: IndividualProjectProps[] = [
   {
+    id: "prism",
     name: "Prism",
+    type: "Data orchestration",
     description:
-      "Open-source data orchestration in Python. Features runtime dependency declaration via function calls, a flexible CLI, integrations to external databases and data processing frameworks (e.g., Postgres, Snowflake, Trino, PySpark), and an interactive graph visualization.",
-    githubUrl: "https://github.com/runprism/prism",
-    stars: 86,
-    inProgress: false,
-    docsUrl: "https://docs.runprism.com",
-    technologies: ["Python3", "SQLAlchemy", "Javascript"],
-    images: [prismInit, prismRun, prismDocs],
+      "Python data orchestration with runtime dependency declaration, a flexible CLI, integrations with databases and processing frameworks, and interactive dependency graph visualization.",
+    tags: [
+      "Workflow orchestration",
+      "Dependency graphs",
+      "CLI design",
+      "SQL & Spark integrations",
+      "Graph visualization",
+      "Python",
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/runprism/prism" },
+      { label: "Docs", url: "https://docs.runprism.com/" },
+    ],
+    variant: "oss",
+    logo: prismLogo,
+    repo: "runprism/prism",
+    screenshots: [
+      { src: prismInit, label: "Project initialization" },
+      { src: prismRun, label: "Workflow execution" },
+      { src: prismDocs, label: "Documentation and graph visualization" },
+    ],
+    previewIndex: 2,
   },
   {
+    id: "alto",
     name: "Alto",
+    type: "Cloud execution",
     description:
-      "Cloud deployment in Python. Users can run Python functions, programs, modules, or Jupyter notebooks on virtual machines. Integrates with containerization tools like Docker.",
-    githubUrl: "https://github.com/runprism/alto",
-    stars: 39,
-    inProgress: false,
-    docsUrl: "https://alto.mintlify.app/welcome/v0.0.8/welcome",
-    technologies: ["Python3", "Docker", "EC2"],
-    images: [altoConfig, altoBuild],
+      "Cloud deployment in Python. Run Python functions, programs, modules, and Jupyter notebooks on virtual machines, with support for containerization through Docker.",
+    tags: [
+      "Remote code execution",
+      "Cloud provisioning",
+      "Containerization",
+      "AWS EC2",
+      "Docker",
+      "Python",
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/runprism/alto" },
+      {
+        label: "Docs",
+        url: "https://alto.mintlify.app/welcome/v0.0.8/welcome",
+      },
+    ],
+    variant: "oss",
+    logo: altoLogo,
+    repo: "runprism/alto",
+    screenshots: [
+      { src: altoConfig, label: "Configuration" },
+      { src: altoBuild, label: "Remote build output" },
+    ],
+    previewIndex: 1,
   },
   {
+    id: "beehive",
     name: "Beehive",
+    type: "Multi-agent orchestration",
     description:
-      "LLM agent orchestration framework. Supports sequential chats, hierarchical chats, multi-agent collaboration / debates, loops and conditionals between agents, and feedback!",
-    githubUrl: "https://github.com/beehivehq/beehive-ai",
-    stars: 64,
-    inProgress: false,
-    docsUrl: "https://beehivehq.github.io/beehive-ai/",
-    technologies: ["Python3", "Pydantic", "OpenAI", "ReAct"],
-    images: [beehiveCode, beehiveFigure],
+      "An LLM agent orchestration framework with sequential and hierarchical chats, multi-agent collaboration and debates, conditional flows, loops, and feedback.",
+    tags: [
+      "Multi-agent systems",
+      "Hierarchical agents",
+      "Conditional workflows",
+      "Agent memory & feedback",
+      "ReAct",
+      "Python",
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/beehivehq/beehive-ai" },
+      { label: "Docs", url: "https://beehivehq.github.io/beehive-ai/" },
+    ],
+    variant: "oss",
+    logo: beehiveLogo,
+    repo: "beehivehq/beehive-ai",
+    screenshots: [
+      { src: beehiveCode, label: "Agent orchestration code" },
+      { src: beehiveFigure, label: "Multi-agent workflow diagram" },
+    ],
+    previewIndex: 1,
   },
 ];
+
 export function Projects() {
   return (
-    <Stack spacing={8}>
-      <Stack spacing={4} sx={{ textAlign: "left" }}>
-        <Typography variant="h2">AI/ML Projects</Typography>
-        <Stack spacing={2}>
+    <>
+      <section
+        id="ai-ml"
+        className="project-section"
+        aria-labelledby="ai-title"
+      >
+        <div className="section-head">
+          <h2 id="ai-title">AI/ML projects</h2>
+          <p>Agent systems, evaluation, and deep learning.</p>
+        </div>
+        <div className="feature-list">
           {machineLearningProjectDetails.map((project) => (
-            <IndividualProject key={project.name} {...project} />
+            <IndividualProject key={project.id} {...project} />
           ))}
-        </Stack>
-      </Stack>
-      <Divider />
-      <Divider />
-      <Stack spacing={4} sx={{ textAlign: "left" }}>
-        <Typography variant="h2">Open-Source Projects</Typography>
-        <Stack spacing={2}>
+        </div>
+      </section>
+      <section
+        id="open-source"
+        className="project-section"
+        aria-labelledby="oss-title"
+      >
+        <div className="section-head">
+          <h2 id="oss-title">Open-source projects</h2>
+          <p>Tools for orchestrating data, code, and agents.</p>
+        </div>
+        <div className="oss-grid">
           {openSourceProjectDetails.map((project) => (
-            <IndividualProject key={project.name} {...project} />
+            <IndividualProject key={project.id} {...project} />
           ))}
-        </Stack>
-      </Stack>
-    </Stack>
+        </div>
+      </section>
+    </>
   );
 }
